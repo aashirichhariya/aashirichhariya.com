@@ -379,7 +379,7 @@ export const plates: Plate[] = [
     "logo": "/logos/lululemon.png",
     "sector": "Apparel · Android · Design systems",
     "lede": "Phase one of lululemon's Android app, and the design system it is built from, shipped together in under six months.",
-    "dek": "Phase one of lululemon's Android app, and the design system it is built from, shipped together in under six months. The brief was parity with a mature iOS product, which is a harder instruction than it sounds, because the obvious reading of parity is copy it. I led the design and set the rule that governed everything after it: the system defers to Android's own conventions rather than to a house vocabulary or to the iOS names. The app went live. The library stayed, with its approvals routed away from me.",
+    "dek": "Phase one of lululemon's Android app, and the design system it is built from, shipped together in under six months. The brief was parity with a mature iOS product, which is a harder instruction than it sounds, because the obvious reading of parity is copy it. I led the design and set the rule that governed everything after it: the system defers to Android's own conventions rather than to a house vocabulary or to the iOS names. The app shipped to the Play Store. The library stayed, with its approvals routed away from me.",
     "clientFull": "Lululemon Athletica",
     "role": "Design lead",
     "duration": "February – August 2026",
@@ -397,7 +397,7 @@ export const plates: Plate[] = [
         "paras": [
           "lululemon had a mature iOS app and an Android app at phase one. The brief was parity. The trap in parity is that it reads as an instruction to copy, and a platform's design lifted onto another platform produces an app that is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
           "So the question underneath every screen was the same, and it is the only question in this case study worth remembering: is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where those two pull against each other, the platform wins and the reason gets written down.",
-          "The harder constraint was order, and it is the reason this is a governance story rather than a drawing one. The app and the library it is made of had to be built at the same time, with engineering compiling against components that were still being specified. That rules out the comfortable sequence where the system is finished and the product is assembled from it. What it asks for instead is a library that is safe to build against while incomplete. Both went out inside six months."
+          "The harder constraint was order, and it is the reason this is a governance story rather than a drawing one. The app and the library it is made of had to be built at the same time, with engineering compiling against components that were still being specified. That rules out the comfortable sequence where the system is finished and the product is assembled from it. What it asks for instead is a library that is safe to build against while incomplete. Both went out inside six months, and phase one is on the Play Store."
         ],
         "figures": [
           {
@@ -497,11 +497,11 @@ export const plates: Plate[] = [
     "outcomes": [
       {
         "stat": "Live",
-        "label": "Phase one of the Android app shipped and in market."
+        "label": "Phase one of the Android app released on the Google Play Store."
       },
       {
         "stat": "< 6 mo",
-        "label": "Start to live, with the design system built alongside the app rather than ahead of it."
+        "label": "Start to Play Store release, with the design system built alongside the app rather than ahead of it."
       },
       {
         "stat": "1",
