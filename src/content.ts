@@ -386,9 +386,9 @@ export const plates: Plate[] = [
     "film": {
       "src": "/case/lululemon/shop-flow.mp4",
       "poster": "/case/lululemon/shop-poster.jpg",
-      "caption": "The prototype, walked end to end: shop, category, filters, product, size, bag, checkout.",
-      "length": "32 sec",
-      "ratio": "1600 / 900"
+      "caption": "The prototype, run end to end: shop, category, filters, product, size and colour, bag, checkout, order placed.",
+      "length": "2 min 16 sec",
+      "ratio": "1920 / 1080"
     },
     "sections": [
       {
@@ -417,11 +417,11 @@ export const plates: Plate[] = [
           "Clothing asks for components a general library does not have. A size grid that can show a size as sold out without hiding it. A length selector. Colour swatches that name the colour rather than only showing it. Fulfillment tiles that say what is in the store you picked and what is two hours away. These are the pieces that had to be designed rather than inherited."
         ],
         "film": {
-          "src": "/case/lululemon/launch-flow.mp4",
-          "poster": "/case/lululemon/launch-poster.jpg",
-          "caption": "Cold launch: the mark holds the first frame, chrome arrives before content.",
-          "length": "12 sec",
-          "ratio": "1600 / 900"
+          "src": "/case/lululemon/tour-flow.mp4",
+          "poster": "/case/lululemon/tour-poster.jpg",
+          "caption": "The second prototype: cold launch, editorial, membership and the account surfaces behind it.",
+          "length": "2 min",
+          "ratio": "1920 / 1080"
         },
         "figures": [
           {
