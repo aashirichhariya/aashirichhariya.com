@@ -378,8 +378,8 @@ export const plates: Plate[] = [
     "client": "lululemon",
     "logo": "/logos/lululemon.png",
     "sector": "Apparel · Android · Design systems",
-    "lede": "Phase one of lululemon's Android app, and the design system it is built from, delivered together between February and August.",
-    "dek": "Phase one of lululemon's Android app, and the design system it is built from, delivered together between February and August. The brief was parity with a mature iOS product, which is a harder instruction than it sounds, because the obvious reading of parity is copy it. I led the design and set the rule that governed everything after it: the system defers to Android's own conventions rather than to a house vocabulary or to the iOS names. Then I left a library whose approvals do not route through me.",
+    "lede": "Phase one of lululemon's Android app, and the design system it is built from, shipped together in under six months.",
+    "dek": "Phase one of lululemon's Android app, and the design system it is built from, shipped together in under six months. The brief was parity with a mature iOS product, which is a harder instruction than it sounds, because the obvious reading of parity is copy it. I led the design and set the rule that governed everything after it: the system defers to Android's own conventions rather than to a house vocabulary or to the iOS names. The app went live. The library stayed, with its approvals routed away from me.",
     "clientFull": "Lululemon Athletica",
     "role": "Design lead",
     "duration": "February – August 2026",
@@ -397,7 +397,7 @@ export const plates: Plate[] = [
         "paras": [
           "lululemon had a mature iOS app and an Android app at phase one. The brief was parity. The trap in parity is that it reads as an instruction to copy, and a platform's design lifted onto another platform produces an app that is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
           "So the question underneath every screen was the same, and it is the only question in this case study worth remembering: is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where those two pull against each other, the platform wins and the reason gets written down.",
-          "The harder constraint was order. The app and the library it is made of had to be built at the same time, with engineering compiling against components that were still being specified. That rules out the comfortable sequence where the system is finished and the product is assembled from it. What it asks for instead is a library that is safe to build against while incomplete, which is a governance problem rather than a drawing one, and it is most of what I actually did."
+          "The harder constraint was order, and it is the reason this is a governance story rather than a drawing one. The app and the library it is made of had to be built at the same time, with engineering compiling against components that were still being specified. That rules out the comfortable sequence where the system is finished and the product is assembled from it. What it asks for instead is a library that is safe to build against while incomplete. Both went out inside six months."
         ],
         "figures": [
           {
@@ -465,7 +465,7 @@ export const plates: Plate[] = [
         "paras": [
           "The Zest Global Android Design System is the library the app is built from: six foundations, twenty-three components and a set of commerce pieces grouped by where they fall in the funnel. The foundations are the unglamorous half and they come first, because a component argued about before its spacing and corner radius are settled is an argument with no end: accessibility, corner radius, elevation, icons, image aspect ratios, spacing.",
           "Every page carries its status in its name, and the statuses are the governance. Approved means approved by three parties: accessibility, design systems and Alpine leadership. Approved conditionally means the Android lead has signed it and someone else has not yet. Then ready for review, then not started. I could not approve a component by drawing it well, which was the point of building it that way. Most of the lead work on this engagement was not design work. It was getting three groups with different definitions of done to sign the same page, and then making the state of that signature legible to a designer who was not in the room for it.",
-          "Underneath each page sits a changelog and a three part readiness checklist: the component, its usage guidelines, its spacing and anatomy. A component is not done until all three are. That is what lets a library be safe to build against while it is still incomplete, which was the constraint from day one. Nobody has to ask me what is ready, and after August nobody could."
+          "Underneath each page sits a changelog and a three part readiness checklist: the component, its usage guidelines, its spacing and anatomy. A component is not done until all three are. That is what lets a library be safe to build against while it is still incomplete, which was the constraint from day one and the reason phase one made its date. Nobody has to ask me what is ready, and after August nobody could."
         ],
         "figures": [
           {
@@ -496,20 +496,20 @@ export const plates: Plate[] = [
     ],
     "outcomes": [
       {
-        "stat": "23",
-        "label": "Components in the library at handover, on six foundations."
+        "stat": "Live",
+        "label": "Phase one of the Android app shipped and in market."
       },
       {
-        "stat": "3",
-        "label": "Approvals before a component counts as approved: accessibility, design systems, Alpine leadership."
+        "stat": "< 6 mo",
+        "label": "Start to live, with the design system built alongside the app rather than ahead of it."
       },
       {
-        "stat": "2dp",
-        "label": "The focus ring. iOS draws one, Material asks for three, Android needed the middle."
+        "stat": "1",
+        "label": "Android design system delivered with the product it serves, not after it."
       },
       {
-        "stat": "7mo",
-        "label": "Phase one app and the system under it, built at the same time rather than in sequence."
+        "stat": "0",
+        "label": "Approvals routed through me at handover. The library signs its own components off."
       }
     ],
     "links": [
