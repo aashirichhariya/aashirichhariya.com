@@ -31,6 +31,13 @@ export const profile = {
 };
 
 export type PlateMeta = { k: string; v: string };
+export type Film = {
+  src: string;
+  poster: string;
+  caption: string;
+  length: string;
+  ratio?: string;
+};
 export type Plate = {
   id: string;
   client: string;
@@ -52,13 +59,18 @@ export type Plate = {
     heading: string | null;
     paras: string[];
     bullets?: string[];
+    film?: Film;
     /* A figure is a still unless it carries `video`, in which case
        `src` is its poster and the clip loops silently in its place. */
     figures?: { src: string; alt: string; caption: string; video?: string; ratio?: string }[];
   }[];
   outcomes: { stat: string; label: string }[];
-  /* One film per case at most, shown directly under the cover. */
-  film?: { src: string; poster: string; caption: string; length: string } | null;
+  /* The case's own film, shown directly under the cover. `ratio` is
+     the film's aspect, so a case is not stuck with one shape. */
+  film?: Film | null;
+  /* The source files, where there are any to point at. Listed under
+     the engagement facts on the case page, never on the index. */
+  links?: { label: string; href: string; note?: string }[];
   titleTop: string;
   titleItalic: string;
   year: string;
@@ -360,17 +372,24 @@ export const plates: Plate[] = [
     "id": "lululemon",
     "titleTop": "Components,",
     "titleItalic": "as an elevation.",
-    "year": "2021 / 2022",
+    "year": "2026",
     "meta": [],
     "body": [],
     "client": "lululemon",
     "logo": "/logos/lululemon.png",
-    "sector": "Apparel · Design systems",
+    "sector": "Apparel · Android · Design systems",
     "lede": "A component vocabulary and token system I extended in partnership with Lululemon's in-house design systems team: quiet, dimensional, faithful to the brand's restraint.",
     "dek": "A component vocabulary and token system I extended in partnership with Lululemon's in-house design systems team: quiet, dimensional, faithful to the brand's restraint. I shrank the library before I extended it and adoption climbed in the same quarter. Then I handed the practice over and it kept running without me.",
     "clientFull": "Lululemon Athletica",
     "role": "Design lead",
-    "duration": null,
+    "duration": "February – August 2026",
+    "film": {
+      "src": "/case/lululemon/shop-flow.mp4",
+      "poster": "/case/lululemon/shop-poster.jpg",
+      "caption": "The prototype, walked end to end: shop, category, filters, product, size, bag, checkout.",
+      "length": "32 sec",
+      "ratio": "1600 / 900"
+    },
     "sections": [
       {
         "label": "The Brief",
@@ -379,6 +398,56 @@ export const plates: Plate[] = [
           "A component is a wall section; a token is a material spec; a library is an elevation drawing. Lululemon's brief was that kind of drafting: quiet, dimensional, faithful to the brand's restraint. I was brought in to work alongside their in-house design systems team: extend the component vocabulary, formalise the tokens and write the adoption documentation that would let the practice outlast my engagement.",
           "A library is easy to grow and hard to keep coherent and growth is the half that gets rewarded. So I ran it as a governance problem: set the bar for the pattern language, hold it when the quarter pushed the other way and leave the in-house team owning the standard rather than depending on me for it.",
           "The hardest design choices were the ones about what not to add."
+        ],
+        "figures": [
+          {
+            "src": "/case/lululemon/cover.jpg",
+            "alt": "Three screens of the lululemon Android app: shop tab, category page and the shop-the-look sheet.",
+            "caption": "The app as it stands. Browse, category and the look you can buy in one tap.",
+            "ratio": "1474 / 1004"
+          }
+        ]
+      },
+      {
+        "label": "The App",
+        "heading": "The surfaces the system had to hold.",
+        "paras": [
+          "Alpine is the Android app. The work ran across its shopping spine: the shop tab where editorial and catalogue share one surface, the category pages, product detail, shop the look, the filter and sort sheet and the tiles that carry a product through the bag and out the other side into post-purchase.",
+          "A filter sheet is the argument for a design system in one screen. Removable chips for what is already applied. A switch for same-day pickup, bound to a chosen store. Accordions for sort and collection and activity and size and colour and inseam. Radio buttons where one answer is allowed and checkboxes where several are. Dividers holding them apart. Six components at once, and if any of the six is wrong the sheet is wrong.",
+          "Clothing asks for components a general library does not have. A size grid that can show a size as sold out without hiding it. A length selector. Colour swatches that name the colour rather than only showing it. Fulfillment tiles that say what is in the store you picked and what is two hours away. These are the pieces that had to be designed rather than inherited."
+        ],
+        "film": {
+          "src": "/case/lululemon/launch-flow.mp4",
+          "poster": "/case/lululemon/launch-poster.jpg",
+          "caption": "Cold launch: the mark holds the first frame, chrome arrives before content.",
+          "length": "12 sec",
+          "ratio": "1600 / 900"
+        },
+        "figures": [
+          {
+            "src": "/case/lululemon/shop.jpg",
+            "alt": "The lululemon Android shop tab: search, category tabs and an editorial block.",
+            "caption": "The Shop tab. Editorial and catalogue on one surface.",
+            "ratio": "824 / 1784"
+          },
+          {
+            "src": "/case/lululemon/cdp.jpg",
+            "alt": "A category display page showing forty-five new arrivals as product tiles.",
+            "caption": "A category page. Tiles that carry colour count, price and a badge without crowding.",
+            "ratio": "786 / 1784"
+          },
+          {
+            "src": "/case/lululemon/sheet.jpg",
+            "alt": "The filter sheet: chips, a pickup switch, sort radio buttons and collection checkboxes.",
+            "caption": "The filter sheet. Six components doing their jobs at once.",
+            "ratio": "824 / 1784"
+          },
+          {
+            "src": "/case/lululemon/stl.jpg",
+            "alt": "The shop-the-look sheet with a size grid, one size struck through as unavailable.",
+            "caption": "Shop the look. The size grid has to say sold out without hiding the size.",
+            "ratio": "824 / 1584"
+          }
         ]
       },
       {
@@ -388,6 +457,40 @@ export const plates: Plate[] = [
           "The library was already strong when I arrived; that was Lululemon's in-house team's work and I said so early and often. My contribution was sharpening it: removing duplication, formalising the variants that had grown by accident and writing documentation a junior designer could follow without supervision.",
           "I made an audit the precondition for every new component proposal: including my own. Was the need already covered by an existing component with a missing variant? Could we widen the existing pattern rather than add a parallel one? Most weeks the audit was the deliverable and I defended it as real output to people who had expected a component.",
           "I drew the variant matrix for each component as a flat elevation (primary, outline, ghost; default, hover, focus, disabled; small, medium, large) and treated the spec like an architect's wall drawing. The matrix became the source of truth; the Figma file followed the matrix, not the other way around. The in-house team maintained it that way after I left."
+        ]
+      },
+      {
+        "label": "The System",
+        "heading": "Nothing ships on one person's say-so.",
+        "paras": [
+          "The Zest Global Android Design System is the library the app is built from: six foundations, twenty-three components and a set of commerce pieces grouped by where they fall in the funnel. The foundations are the unglamorous half, which is why they come first: accessibility, corner radius, elevation, icons, image aspect ratios, spacing.",
+          "Every page carries its status in its name, and the statuses are the governance. Approved means approved by three parties, not one: accessibility, design systems and Alpine leadership. Approved conditionally means the Android lead has signed it and someone else has not. Then ready for review, then not started. A designer opening the file can tell in a glance what they are allowed to build with, which is the whole job of a status.",
+          "Semantics and properties defer to Android token conventions rather than to a house vocabulary, so a component is named the way an engineer will type it. Each page carries its reference into Android Code Search beside the spec, so the designer reading the page and the engineer reading the Kotlin are looking at the same component. Each page also carries a changelog and a three-part readiness checklist: the component, its usage guidelines, its spacing and anatomy. A component is not done until all three are."
+        ],
+        "figures": [
+          {
+            "src": "/case/lululemon/ds-buttons.jpg",
+            "alt": "The button page: variant matrix, button groups, sticky action bar, focus and pressed state documentation.",
+            "caption": "The button matrix. Nine variants by three states, including the cells that record there is no variant for that state.",
+            "ratio": "1759 / 466"
+          }
+        ]
+      },
+      {
+        "label": "Accessibility",
+        "heading": "Where the focus ring comes from.",
+        "paras": [
+          "Android gives a lot away for free and the trick is knowing which parts. Keyboard, keyboard-emulating and d-pad users inherit the focus states defined in code. Switch Access users get the system's own scanning highlight drawn over the top. TalkBack draws its own indicator whatever we draw. The app-level focus ring is the one piece we actually own, so it is the one the file specifies.",
+          "The app aims at parity with iOS, so pressed and focused states were adopted from the global iOS design system rather than invented again. Where the inherited state was not legible enough on Android we moved it and said why. iOS draws a focus ring at one point; Material usually asks for three; the Android system takes two, which is the middle ground and the one decision in that paragraph that is ours.",
+          "The page is also honest about its edges, which is the part most system documentation leaves out. The ripple customisations are recommendations until engineering has scoped them and the accessibility team has reviewed them. Pressed and focused states are not defined for every component yet, so a first build will fall back to what Jetpack Compose gives natively. Writing that down is cheaper than letting an engineer discover it."
+        ],
+        "figures": [
+          {
+            "src": "/case/lululemon/ds-a11y.jpg",
+            "alt": "The accessibility overview page and the page on customising focused and pressed states.",
+            "caption": "The accessibility page. What the platform gives you and what you still owe a user.",
+            "ratio": "763 / 755"
+          }
         ]
       }
     ],
@@ -407,6 +510,23 @@ export const plates: Plate[] = [
       {
         "stat": "1",
         "label": "Source of truth: the variant matrix, co-owned with the in-house team and maintained by them after handoff."
+      }
+    ],
+    "links": [
+      {
+        "label": "Alpine Android app, launch flow",
+        "href": "https://www.figma.com/proto/TIFqjUWH77NBwhiwAV4LtU/Alpine-Android-App-P1---Prototype-2?node-id=5686-19152&starting-point-node-id=5686%3A19152&page-id=1%3A98",
+        "note": "Prototype"
+      },
+      {
+        "label": "Alpine Android app, shop and browse",
+        "href": "https://www.figma.com/proto/TIFqjUWH77NBwhiwAV4LtU/Alpine-Android-App-P1---Prototype-2?node-id=5108-10105&starting-point-node-id=5108%3A10105&page-id=1%3A98",
+        "note": "Prototype"
+      },
+      {
+        "label": "Zest Global Android Design System",
+        "href": "https://www.figma.com/design/bOFQ3KdW1UMSjbJvYj8P9X/Zest-Global-Android-Design-System?node-id=3315-6549",
+        "note": "Library"
       }
     ]
   }

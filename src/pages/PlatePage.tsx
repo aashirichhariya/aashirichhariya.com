@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Num, SectionTitle } from '../components/Type';
 import { plates, markHeight } from '../content';
-import type { Plate as PlateT } from '../content';
+import type { Plate as PlateT, Film as FilmT } from '../content';
 import { CalendarIcon, LockIcon } from '../components/Icons';
 import PinGate, { isUnlocked } from '../components/PinGate';
 import Figure from '../components/Figure';
@@ -27,6 +27,28 @@ const groupFigures = (figs: Fig[]): Fig[][] =>
     else rows.push([fig]);
     return rows;
   }, []);
+
+
+/* The film. One per case under the cover, and one per section where a
+   section has a walkthrough of its own. The aspect comes from the film
+   rather than the stylesheet, so a 16:9 reel and a 4:3 screen capture
+   can both sit here without the box guessing. */
+const Film: React.FC<{ film: FilmT }> = ({ film }) => (
+  <figure className="case-film">
+    <video
+      src={film.src}
+      poster={film.poster}
+      controls
+      playsInline
+      preload="none"
+      style={film.ratio ? { aspectRatio: film.ratio } : undefined}
+    />
+    <figcaption>
+      <span>{film.caption}</span>
+      <span className="case-film-len">{film.length}</span>
+    </figcaption>
+  </figure>
+);
 
 const PlatePage: React.FC = () => {
   const { id } = useParams();
@@ -109,6 +131,26 @@ const PlatePage: React.FC = () => {
             </div>
           ))}
         </dl>
+
+        {/* The files the work actually lives in. Only the cases that
+            have something to point at carry this. */}
+        {plate.links && plate.links.length > 0 && (
+          <ul className="case-files">
+            {plate.links.map((l) => (
+              <li key={l.href}>
+                <a
+                  className="ink-link"
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l.label} <span className="arrow">↗</span>
+                </a>
+                {l.note && <span className="case-file-note">{l.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
         </div>
       </header>
 
@@ -116,21 +158,7 @@ const PlatePage: React.FC = () => {
           and larger than any still on the page. It never downloads
           until asked: twelve megabytes is not something to spend on
           a reader who may not watch it. */}
-      {plate.film && (
-        <figure className="case-film">
-          <video
-            src={plate.film.src}
-            poster={plate.film.poster}
-            controls
-            playsInline
-            preload="none"
-          />
-          <figcaption>
-            <span>{plate.film.caption}</span>
-            <span className="case-film-len">{plate.film.length}</span>
-          </figcaption>
-        </figure>
-      )}
+      {plate.film && <Film film={plate.film} />}
 
       {/* The case study. Each movement keeps the label it had in the
           static edition — The Brief, The Work, and so on — in the rail. */}
@@ -161,6 +189,8 @@ const PlatePage: React.FC = () => {
                 </ul>
               )}
             </div>
+
+            {sec.film && <Film film={sec.film} />}
 
             {sec.figures && groupFigures(sec.figures).map((group) =>
               group.length > 1 ? (
