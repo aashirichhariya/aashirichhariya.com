@@ -370,16 +370,16 @@ export const plates: Plate[] = [
   },
   {
     "id": "lululemon",
-    "titleTop": "Components,",
-    "titleItalic": "as an elevation.",
+    "titleTop": "Parity,",
+    "titleItalic": "without imitation.",
     "year": "2026",
     "meta": [],
     "body": [],
     "client": "lululemon",
     "logo": "/logos/lululemon.png",
     "sector": "Apparel · Android · Design systems",
-    "lede": "A component vocabulary and token system I extended in partnership with Lululemon's in-house design systems team: quiet, dimensional, faithful to the brand's restraint.",
-    "dek": "A component vocabulary and token system I extended in partnership with Lululemon's in-house design systems team: quiet, dimensional, faithful to the brand's restraint. I shrank the library before I extended it and adoption climbed in the same quarter. Then I handed the practice over and it kept running without me.",
+    "lede": "Phase one of lululemon's Android app, and the design system it is built from, delivered together between February and August.",
+    "dek": "Phase one of lululemon's Android app, and the design system it is built from, delivered together between February and August. The brief was parity with a mature iOS product, which is a harder instruction than it sounds, because the obvious reading of parity is copy it. I led the design and set the rule that governed everything after it: the system defers to Android's own conventions rather than to a house vocabulary or to the iOS names. Then I left a library whose approvals do not route through me.",
     "clientFull": "Lululemon Athletica",
     "role": "Design lead",
     "duration": "February – August 2026",
@@ -393,11 +393,11 @@ export const plates: Plate[] = [
     "sections": [
       {
         "label": "The Brief",
-        "heading": "Design systems borrow from architecture.",
+        "heading": "Parity is the trap in the brief.",
         "paras": [
-          "A component is a wall section; a token is a material spec; a library is an elevation drawing. Lululemon's brief was that kind of drafting: quiet, dimensional, faithful to the brand's restraint. I was brought in to work alongside their in-house design systems team: extend the component vocabulary, formalise the tokens and write the adoption documentation that would let the practice outlast my engagement.",
-          "A library is easy to grow and hard to keep coherent and growth is the half that gets rewarded. So I ran it as a governance problem: set the bar for the pattern language, hold it when the quarter pushed the other way and leave the in-house team owning the standard rather than depending on me for it.",
-          "The hardest design choices were the ones about what not to add."
+          "lululemon had a mature iOS app and an Android app at phase one. The brief was parity. The trap in parity is that it reads as an instruction to copy, and a platform's design lifted onto another platform produces an app that is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
+          "So the question underneath every screen was the same, and it is the only question in this case study worth remembering: is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where those two pull against each other, the platform wins and the reason gets written down.",
+          "The harder constraint was order. The app and the library it is made of had to be built at the same time, with engineering compiling against components that were still being specified. That rules out the comfortable sequence where the system is finished and the product is assembled from it. What it asks for instead is a library that is safe to build against while incomplete, which is a governance problem rather than a drawing one, and it is most of what I actually did."
         ],
         "figures": [
           {
@@ -409,12 +409,21 @@ export const plates: Plate[] = [
         ]
       },
       {
-        "label": "The App",
-        "heading": "The surfaces the system had to hold.",
+        "label": "The Decision",
+        "heading": "The system is named in the engineer's language, not mine.",
         "paras": [
-          "Alpine is the Android app. The work ran across its shopping spine: the shop tab where editorial and catalogue share one surface, the category pages, product detail, shop the look, the filter and sort sheet and the tiles that carry a product through the bag and out the other side into post-purchase.",
-          "A filter sheet is the argument for a design system in one screen. Removable chips for what is already applied. A switch for same-day pickup, bound to a chosen store. Accordions for sort and collection and activity and size and colour and inseam. Radio buttons where one answer is allowed and checkboxes where several are. Dividers holding them apart. Six components at once, and if any of the six is wrong the sheet is wrong.",
-          "Clothing asks for components a general library does not have. A size grid that can show a size as sold out without hiding it. A length selector. Colour swatches that name the colour rather than only showing it. Fulfillment tiles that say what is in the store you picked and what is two hours away. These are the pieces that had to be designed rather than inherited."
+          "Semantics and properties defer to Android token conventions. That one line sits at the top of the library and it cost something to put there. A house vocabulary is how a design system announces itself, and giving it up means the library is less obviously lululemon's and less obviously mine.",
+          "It buys the thing that mattered more. A component is called what an engineer implementing it in Jetpack Compose would call it, so the specification and the code converge instead of needing a translator. Every component page carries its reference into Android Code Search beside the spec, which means a designer reading the page and an engineer reading the Kotlin are looking at the same object rather than two descriptions of it that have quietly drifted apart.",
+          "On a seven month build with the library and the app moving together, translation is the expensive thing. Removing it was worth more than the vocabulary was."
+        ]
+      },
+      {
+        "label": "The App",
+        "heading": "The sheet is the test of whether any of it works.",
+        "paras": [
+          "Alpine is the Android app. The work ran across its shopping spine: the shop tab where editorial and catalogue share one surface, the category pages, product detail, shop the look, the filter and sort sheet and the tiles that carry a product through the bag and out into post-purchase.",
+          "The filter sheet is where a design system is proved or embarrassed, which is why it is the screen I would show first. Removable chips for what is already applied. A switch for same-day pickup, bound to a chosen store. Accordions for sort and collection and activity and size and colour and inseam. Radio buttons where one answer is allowed and checkboxes where several are. Dividers holding them apart. Six components at once, from six different pages of the library, and the sheet is only right if all six are. Nothing in a component library is tested by the component page. It is tested by the screen that uses six of them at the same time.",
+          "Clothing also asks for components a general library does not have, and these are the ones that had to be designed rather than inherited. A size grid that shows a size as sold out without hiding it, because hiding it makes a customer think they looked in the wrong place. A length selector. Colour swatches that name the colour rather than only showing it. Fulfillment tiles that distinguish what is in the store you picked from what is two hours away. Material has no opinion about any of this."
         ],
         "film": {
           "src": "/case/lululemon/tour-flow.mp4",
@@ -451,21 +460,12 @@ export const plates: Plate[] = [
         ]
       },
       {
-        "label": "The Work",
-        "heading": "Four exercises in restraint.",
-        "paras": [
-          "The library was already strong when I arrived; that was Lululemon's in-house team's work and I said so early and often. My contribution was sharpening it: removing duplication, formalising the variants that had grown by accident and writing documentation a junior designer could follow without supervision.",
-          "I made an audit the precondition for every new component proposal: including my own. Was the need already covered by an existing component with a missing variant? Could we widen the existing pattern rather than add a parallel one? Most weeks the audit was the deliverable and I defended it as real output to people who had expected a component.",
-          "I drew the variant matrix for each component as a flat elevation (primary, outline, ghost; default, hover, focus, disabled; small, medium, large) and treated the spec like an architect's wall drawing. The matrix became the source of truth; the Figma file followed the matrix, not the other way around. The in-house team maintained it that way after I left."
-        ]
-      },
-      {
         "label": "The System",
-        "heading": "Nothing ships on one person's say-so.",
+        "heading": "Approved means three people, and none of them is me.",
         "paras": [
-          "The Zest Global Android Design System is the library the app is built from: six foundations, twenty-three components and a set of commerce pieces grouped by where they fall in the funnel. The foundations are the unglamorous half, which is why they come first: accessibility, corner radius, elevation, icons, image aspect ratios, spacing.",
-          "Every page carries its status in its name, and the statuses are the governance. Approved means approved by three parties, not one: accessibility, design systems and Alpine leadership. Approved conditionally means the Android lead has signed it and someone else has not. Then ready for review, then not started. A designer opening the file can tell in a glance what they are allowed to build with, which is the whole job of a status.",
-          "Semantics and properties defer to Android token conventions rather than to a house vocabulary, so a component is named the way an engineer will type it. Each page carries its reference into Android Code Search beside the spec, so the designer reading the page and the engineer reading the Kotlin are looking at the same component. Each page also carries a changelog and a three-part readiness checklist: the component, its usage guidelines, its spacing and anatomy. A component is not done until all three are."
+          "The Zest Global Android Design System is the library the app is built from: six foundations, twenty-three components and a set of commerce pieces grouped by where they fall in the funnel. The foundations are the unglamorous half and they come first, because a component argued about before its spacing and corner radius are settled is an argument with no end: accessibility, corner radius, elevation, icons, image aspect ratios, spacing.",
+          "Every page carries its status in its name, and the statuses are the governance. Approved means approved by three parties: accessibility, design systems and Alpine leadership. Approved conditionally means the Android lead has signed it and someone else has not yet. Then ready for review, then not started. I could not approve a component by drawing it well, which was the point of building it that way. Most of the lead work on this engagement was not design work. It was getting three groups with different definitions of done to sign the same page, and then making the state of that signature legible to a designer who was not in the room for it.",
+          "Underneath each page sits a changelog and a three part readiness checklist: the component, its usage guidelines, its spacing and anatomy. A component is not done until all three are. That is what lets a library be safe to build against while it is still incomplete, which was the constraint from day one. Nobody has to ask me what is ready, and after August nobody could."
         ],
         "figures": [
           {
@@ -478,11 +478,11 @@ export const plates: Plate[] = [
       },
       {
         "label": "Accessibility",
-        "heading": "Where the focus ring comes from.",
+        "heading": "One decision in this paragraph is actually mine.",
         "paras": [
-          "Android gives a lot away for free and the trick is knowing which parts. Keyboard, keyboard-emulating and d-pad users inherit the focus states defined in code. Switch Access users get the system's own scanning highlight drawn over the top. TalkBack draws its own indicator whatever we draw. The app-level focus ring is the one piece we actually own, so it is the one the file specifies.",
-          "The app aims at parity with iOS, so pressed and focused states were adopted from the global iOS design system rather than invented again. Where the inherited state was not legible enough on Android we moved it and said why. iOS draws a focus ring at one point; Material usually asks for three; the Android system takes two, which is the middle ground and the one decision in that paragraph that is ours.",
-          "The page is also honest about its edges, which is the part most system documentation leaves out. The ripple customisations are recommendations until engineering has scoped them and the accessibility team has reviewed them. Pressed and focused states are not defined for every component yet, so a first build will fall back to what Jetpack Compose gives natively. Writing that down is cheaper than letting an engineer discover it."
+          "Android gives a great deal away for free and the skill is knowing which parts, because the parts you do not own are the parts you must not redraw. Keyboard, keyboard-emulating and d-pad users inherit the focus states defined in code. Switch Access users get the system's own scanning highlight drawn over the top of whatever we did. TalkBack draws its own indicator regardless. The app-level focus ring is the one piece we genuinely own, so it is the one the file specifies and the rest is left alone on purpose.",
+          "Parity said to take the pressed and focused states from the global iOS design system rather than invent them twice. Mostly that was right. In one place it was not: iOS draws its focus ring at one point, Material asks for three and one point is not enough to see on an Android device. The system takes two. That is the whole tension of the brief in a single value, and it is the kind of decision that is invisible unless you write down why you made it, which is why the file does.",
+          "The page also records what is not settled, which is the part most system documentation leaves out and the part I would defend hardest. The ripple customisations are recommendations until engineering has scoped them and the accessibility team has reviewed them. Pressed and focused states are not defined for every component, so a first build will fall back to what Jetpack Compose gives natively. Writing that down costs a little credibility on the day and saves an engineer a week. A system that only documents its finished edges is not being confident. It is making its gaps the next person's problem."
         ],
         "figures": [
           {
@@ -496,20 +496,20 @@ export const plates: Plate[] = [
     ],
     "outcomes": [
       {
-        "stat": "40+",
-        "label": "Components in production at handoff."
+        "stat": "23",
+        "label": "Components in the library at handover, on six foundations."
       },
       {
         "stat": "3",
-        "label": "Near-duplicate patterns consolidated into one documented component."
+        "label": "Approvals before a component counts as approved: accessibility, design systems, Alpine leadership."
       },
       {
-        "stat": "1qtr",
-        "label": "The library shrank and adoption climbed inside the same quarter."
+        "stat": "2dp",
+        "label": "The focus ring. iOS draws one, Material asks for three, Android needed the middle."
       },
       {
-        "stat": "1",
-        "label": "Source of truth: the variant matrix, co-owned with the in-house team and maintained by them after handoff."
+        "stat": "7mo",
+        "label": "Phase one app and the system under it, built at the same time rather than in sequence."
       }
     ],
     "links": [
