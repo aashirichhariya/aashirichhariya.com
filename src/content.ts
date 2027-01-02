@@ -417,7 +417,7 @@ export const plates: Plate[] = [
         "heading": "Parity is the trap in the brief.",
         "paras": [
           "The brief was parity, and the trap in parity is that it reads as an instruction to copy. A platform's design lifted onto another platform is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
-          "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where the two pulled against each other the platform won and the reason got written down.",
+          "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture and the way a control answers a thumb. Where the two pulled against each other the platform won and the reason got written down.",
           "Deferring to Android's conventions cost something worth naming. A house vocabulary is how a design system announces itself, and giving it up makes the library less obviously lululemon's and less obviously mine. What it bought was the removal of translation between the specification and the Kotlin, on a build where the app and the library were moving at the same time. Translation is the expensive thing on a schedule like that. The vocabulary was not."
         ]
       },
@@ -478,15 +478,6 @@ export const plates: Plate[] = [
           "length": "2 min",
           "ratio": "1920 / 1080"
         }
-      },
-      {
-        "label": "Accessibility",
-        "heading": "One decision in this section is actually mine.",
-        "paras": [
-          "Android gives a great deal away for free and the skill is knowing which parts, because the parts you do not own are the parts you must not redraw. Keyboard, keyboard-emulating and d-pad users inherit the focus states defined in code. Switch Access users get the system's own scanning highlight drawn over the top of whatever we did. TalkBack draws its own indicator regardless. The app-level focus ring is the one piece we genuinely own, so it is the one the file specifies and the rest is left alone on purpose.",
-          "Parity said to take the pressed and focused states from the global iOS design system rather than invent them twice. Mostly that was right. In one place it was not: iOS draws its focus ring at one point, Material asks for three and one point is not enough to see on an Android device. The system takes two. That is the whole tension of the brief in a single value, and it is the kind of decision that is invisible unless you write down why you made it, which is why the file does.",
-          "The page also records what is not settled, which is the part most system documentation leaves out and the part I would defend hardest. The ripple customisations are recommendations until engineering has scoped them and the accessibility team has reviewed them. Pressed and focused states are not defined for every component, so a first build will fall back to what Jetpack Compose gives natively. Writing that down costs a little credibility on the day and saves an engineer a week. A system that only documents its finished edges is not being confident. It is making its gaps the next person's problem."
-        ]
       }
     ],
     "outcomes": [
