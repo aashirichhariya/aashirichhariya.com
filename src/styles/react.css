@@ -3190,3 +3190,52 @@ body {
 @media (max-width: 900px) {
   .case-title { max-width: none; font-size: clamp(27px, 6.4vw, 40px); }
 }
+
+/* ============================================================
+   §60. ONE FACE IN THE HEADLINE
+
+   The case headline ran roman on the first line and ochre italic on
+   the second. Two faces in one sentence is decoration standing in
+   for hierarchy: nothing about the second clause is parenthetical
+   or emphatic, it is simply the rest of the sentence.
+
+   One face, and the shift carried by tone instead, which is how the
+   reference does it. The second clause steps back because it is the
+   qualifier, not because it is in another voice.
+   ============================================================ */
+.case-title .it {
+  font-style: normal;
+  color: var(--umber);
+}
+
+/* The working files, at the foot, above the navigation. */
+.case-files--foot {
+  grid-column: 1 / -1;
+  margin: var(--sp-7) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* ============================================================
+   §61. WHAT THE CRITIQUE CAUGHT
+
+   Three things, measured rather than felt.
+
+   The kicker is gone. The rail already names the section, so a
+   strap over the heading made three labels for one idea: CHALLENGE
+   in the rail, THE BRIEF over the heading, and a heading that says
+   the same thing in a sentence. Labelling everything twice is the
+   tell of a page that does not trust its own structure.
+
+   The headline sat at weight 200. That is the display weight, and
+   it was right at 82px where the face is doing the work on its own.
+   At 56px, which is where a headline that is a sentence has to sit,
+   200 reads thin rather than quiet. 300 carries it without turning
+   it into a poster.
+   ============================================================ */
+.case-title {
+  font-weight: 300;
+  letter-spacing: -0.012em;
+}

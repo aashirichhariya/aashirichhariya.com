@@ -142,18 +142,6 @@ const PlatePage: React.FC = () => {
             </div>
           ))}
         </dl>
-        {plate.links && plate.links.length > 0 && (
-          <ul className="case-files">
-            {plate.links.map((l) => (
-              <li key={l.href}>
-                <a className="ink-link" href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label} <span className="arrow">↗</span>
-                </a>
-                {l.note && <span className="case-file-note">{l.note}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
 
       {plate.film && <Film film={plate.film} />}
@@ -225,6 +213,19 @@ const PlatePage: React.FC = () => {
             </dl>
           </div>
         </section>
+      )}
+
+      {plate.links && plate.links.length > 0 && (
+        <ul className="case-files case-files--foot">
+          {plate.links.map((l) => (
+            <li key={l.href}>
+              <a className="ink-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label} <span className="arrow">↗</span>
+              </a>
+              {l.note && <span className="case-file-note">{l.note}</span>}
+            </li>
+          ))}
+        </ul>
       )}
 
       <div className="entry-nav">
