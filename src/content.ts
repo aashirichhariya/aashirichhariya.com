@@ -374,8 +374,8 @@ export const plates: Plate[] = [
   },
   {
     "id": "lululemon",
-    "titleTop": "Phase one,",
-    "titleItalic": "on the Play Store.",
+    "titleTop": "Building an Android design system for a global apparel retailer,",
+    "titleItalic": "and shipping the app on it in under six months.",
     "year": "2026",
     "meta": [],
     "body": [],

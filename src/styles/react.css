@@ -3150,3 +3150,43 @@ body {
   max-width: 34ch;
   text-wrap: pretty;
 }
+
+/* ============================================================
+   §59. THE HEAD READS DOWN, NOT ACROSS
+
+   The two-column head put the standfirst in the right-hand column,
+   which starts higher on the page than the display title in the
+   left. So the first thing read was the summary and the second was
+   the headline, which is the wrong way round and the reason it felt
+   like the page opened twice.
+
+   One column now: mark, eyebrow, headline, standfirst. The headline
+   can therefore be a sentence rather than a fragment, so it is set
+   at a headline size rather than a poster size and given the full
+   measure to run in.
+   ============================================================ */
+.case-head {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+}
+.case-head-right { padding-top: 0; }
+
+.case-title {
+  /* A headline that says what the work was needs room to say it.
+     The display size was sized for three or four words. */
+  font-size: clamp(30px, 4.1vw, 56px);
+  line-height: 1.1;
+  max-width: 26ch;
+  margin-bottom: var(--sp-4);
+}
+.case-dek {
+  max-width: 64ch;
+  margin-bottom: 0;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--umber);
+}
+
+@media (max-width: 900px) {
+  .case-title { max-width: none; font-size: clamp(27px, 6.4vw, 40px); }
+}
