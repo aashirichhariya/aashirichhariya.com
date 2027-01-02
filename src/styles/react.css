@@ -3239,3 +3239,28 @@ body {
   font-weight: 300;
   letter-spacing: -0.012em;
 }
+
+/* ============================================================
+   §62. SPACE INSTEAD OF RULES, BETWEEN SECTIONS
+
+   Every section carried a rule across the top, so a page with eight
+   sections drew eight lines through itself. A rule between two
+   things says they are related but separate. Eight of them in a
+   column says nothing at all, and on this paper it reads as ruled
+   stationery.
+
+   Space does the same work here and is quieter, which is the
+   argument the rest of the site already makes. The rules that
+   remain earn their place: the one under the standfirst, which
+   separates the headline from the engagement facts, the frames
+   around the media, and the one over the navigation at the foot.
+   ============================================================ */
+.case-section {
+  border-top: 0;
+  padding-block: clamp(46px, 7svh, 78px) 0;
+}
+.case-section:first-of-type { padding-top: clamp(34px, 5svh, 54px); }
+
+@media (max-width: 900px) {
+  .case-section { padding-block: 40px 0; }
+}

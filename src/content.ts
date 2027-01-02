@@ -440,9 +440,9 @@ export const plates: Plate[] = [
       },
       {
         "label": "Impact",
-        "heading": "Phase one made its date.",
+        "heading": "Phase one shipped ahead of schedule.",
         "paras": [
-          "The app and the library moved together, with engineering compiling against components that were still being specified. Phase one released on the Google Play Store inside six months. The library made that possible rather than obstructing it, because a component carried a readiness state before it carried a final design, so a team could tell what was safe to build on without asking anyone.",
+          "The app and the library moved together, with engineering compiling against components that were still being specified. Phase one released on the Google Play Store ahead of its date, inside six months. The library made that possible rather than obstructing it, because a component carried a readiness state before it carried a final design, so a team could tell what was safe to build on without asking anyone.",
           "The system shipped with the product it serves instead of arriving after it, which is the usual and more expensive order. At handover no approval routed through me. The statuses, the changelog and the three part readiness checklist do that work, which is what lets a library outlast the engagement that produced it."
         ]
       },
@@ -491,8 +491,8 @@ export const plates: Plate[] = [
     ],
     "outcomes": [
       {
-        "stat": "Play Store",
-        "label": "Phase one released. The app shipped, on the date it was given."
+        "stat": "Ahead of schedule",
+        "label": "Phase one released on the Google Play Store before its date."
       },
       {
         "stat": "< 6 months",
@@ -508,16 +508,6 @@ export const plates: Plate[] = [
       }
     ],
     "links": [
-      {
-        "label": "Alpine Android app, launch flow",
-        "href": "https://www.figma.com/proto/TIFqjUWH77NBwhiwAV4LtU/Alpine-Android-App-P1---Prototype-2?node-id=5686-19152&starting-point-node-id=5686%3A19152&page-id=1%3A98",
-        "note": "Prototype"
-      },
-      {
-        "label": "Alpine Android app, shop and browse",
-        "href": "https://www.figma.com/proto/TIFqjUWH77NBwhiwAV4LtU/Alpine-Android-App-P1---Prototype-2?node-id=5108-10105&starting-point-node-id=5108%3A10105&page-id=1%3A98",
-        "note": "Prototype"
-      },
       {
         "label": "Zest Global Android Design System",
         "href": "https://www.figma.com/design/bOFQ3KdW1UMSjbJvYj8P9X/Zest-Global-Android-Design-System?node-id=3315-6549",
