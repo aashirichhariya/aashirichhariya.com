@@ -142,8 +142,8 @@ const Home: React.FC = () => {
         seven. They read as a set, so they sit as a set. */}
     <section className="canvas crits" aria-labelledby="crits-h">
       <div className="section-head">
-        <SectionTitle id="crits-h">What they <span className="it">said</span></SectionTitle>
-        <div className="range">From the people who ran the work</div>
+        <SectionTitle id="crits-h">Letters to the <span className="it">editor</span></SectionTitle>
+        <div className="range">Written by the people who ran the work</div>
       </div>
 
       <Crits />

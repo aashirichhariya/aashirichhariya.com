@@ -3329,3 +3329,94 @@ body {
   max-width: 58ch;
   color: var(--umber);
 }
+
+/* ============================================================
+   §64. LETTERS TO THE EDITOR
+
+   A newspaper prints its correspondence in a column, not on a
+   rotating billboard, so the quotes sit still and a reader can see
+   how many there are and choose.
+
+   The lead letter is set at reading-display size with a hanging
+   opening quote, the way a paper sets the letter it thinks matters.
+   The other three run underneath in a three-column rule-separated
+   set, small, dense and scannable.
+   ============================================================ */
+.letters { display: grid; gap: clamp(36px, 5svh, 62px); }
+
+.letter { margin: 0; }
+.letter p {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.letter footer {
+  margin-top: var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-3);
+}
+.letter .who {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.letter .role {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
+  color: var(--umber);
+}
+
+/* The one the paper leads with. */
+.letter--lead {
+  position: relative;
+  padding-left: clamp(26px, 3vw, 48px);
+}
+.letter--lead p {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(23px, 2.6vw, 35px);
+  line-height: 1.26;
+  letter-spacing: -0.008em;
+  /* The measure belongs on the element that carries the type size:
+     ch on the blockquote resolves against its own 18px, which made
+     this a 370px column of 35px text. */
+  max-width: 30ch;
+}
+/* The opening quote hangs into the margin, as a letter's does. */
+.letter--lead::before {
+  content: "\201C";
+  position: absolute;
+  left: 0;
+  top: -0.06em;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(52px, 6vw, 86px);
+  line-height: 1;
+  color: var(--ochre);
+}
+.letter--lead p::first-letter { /* the glyph is drawn above */ }
+
+.letter-set {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 44px);
+}
+.letter-set .letter {
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--hairline);
+}
+.letter-set .letter p {
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .letter-set { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .letter--lead { max-width: none; }
+}

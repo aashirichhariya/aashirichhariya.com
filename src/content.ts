@@ -509,55 +509,35 @@ export const plates: Plate[] = [
   }
 ];
 
-export type Crit = { hook: string; body: string; who: string; role: string };
+export type Crit = { hook: string; body: string; who: string; role: string; lead?: boolean };
 export const crits: Crit[] = [
+  {
+    "hook": "\"Aashi seamlessly stepped into a leadership role creating all the necessary work products and overseeing the process. This initiative and follow-through exemplified her readiness for leadership responsibilities. Throughout the process, Aashi fostered inclusive collaboration among creative leadership, design teams and engineers; integrating multiple perspectives while keeping the project on track.\"",
+    "body": "",
+    "who": "Joanna Tsai",
+    "role": "Associate Design Director, CoreAI",
+    "lead": true
+  },
+  {
+    "hook": "\"Aashi owned and led the LionCore block component work on the app framework team, enabling streamlined development and consistency across teams. Her leadership in CoreAI product Q/A has paved the way for a strong direction as we head into the new year.\"",
+    "body": "",
+    "who": "Tre Tate",
+    "role": "Senior Experience Designer, CoreAI",
+    "lead": false
+  },
+  {
+    "hook": "\"I had been struggling to come up with a coherent solution on my own, but Aashi walked me step-by-step through my thought process and helped identify gaps in my logic. After an iterative back-and-forth process, we defined a new set of system rules that would ultimately go on to define the backend behavior of our web app.\"",
+    "body": "",
+    "who": "Ezra Truneh",
+    "role": "Senior Experience Designer, CoreAI",
+    "lead": false
+  },
   {
     "hook": "\"The CoreAI project is a difficult one because there are so many different teams of people that are utilizing the work we deliver and it's like having multiple stakeholders each giving conflicting requirements at times. I'm constantly impressed with the enthusiasm and skill Aashi demonstrates when taking on these challenges. She's able to create designs that inspire discussion and steer the stakeholders into refining it.\"",
     "body": "",
     "who": "Michael Muraszko",
-    "role": "Manager Content Design, Publicis Groupe"
-  },
-  {
-    "hook": "\"Her design files are consistently neat, making it easy to understand her intent and build on her work.\"",
-    "body": "Her solutions are always well-considered, reflecting her ability to address the immediate need while also ensuring designs are future-proofed.",
-    "who": "Adum Brusky",
-    "role": "Experience Lead, CoreAI"
-  },
-  {
-    "hook": "\"Aashi seamlessly stepped into a leadership role...\"",
-    "body": "creating all the necessary work products and overseeing the process. This initiative and follow-through exemplified her readiness for leadership responsibilities. Throughout the process, Aashi fostered inclusive collaboration among creative leadership, design teams and engineers; integrating multiple perspectives while keeping the project on track.",
-    "who": "Joanna Tsai",
-    "role": "Associate Design Director, CoreAI"
-  },
-  {
-    "hook": "\"Aashi owned and led the LionCore block component work on the app framework team, enabling streamlined development and consistency across teams.\"",
-    "body": "Her leadership in CoreAI product Q/A has paved the way for a strong direction as we head into the new year.",
-    "who": "Tre Tate",
-    "role": "Senior Experience Designer, CoreAI"
-  },
-  {
-    "hook": "\"I had been struggling to come up with a coherent solution on my own, but Aashi walked me step-by-step through my thought process and helped identify gaps in my logic.\"",
-    "body": "After an iterative back-and-forth process, we defined a new set of system rules that would ultimately go on to define the backend behavior of our web app.",
-    "who": "Ezra Truneh",
-    "role": "Senior Experience Designer, CoreAI"
-  },
-  {
-    "hook": "\"You approached your work with a steady resolve, providing outstanding support for our design team.\"",
-    "body": "I very much appreciate all the times that you raised your hand and took on extra work to help the team (and me) get through some of our hardest moments. You truly helped us to be successful in so many ways, big and small.",
-    "who": "David Oberst",
-    "role": "Creative Director, CoreAI"
-  },
-  {
-    "hook": "\"Aashi's designs were intuitive, visually polished and delivered with attention to detail.\"",
-    "body": "She always exceeded expectations, even while handling multiple projects. Her ability to collaborate across functions made her a valuable member of our team.",
-    "who": "Michael Ennis",
-    "role": "Wawa Experience Manager, Wawa"
-  },
-  {
-    "hook": "\"Aashi's versatility was evident as she adeptly tackled various tasks, including interaction design explorations and prototype building in Figma.\"",
-    "body": "This not only demonstrated her technical skills but also underscored her commitment to being a team player.",
-    "who": "Nicole Folgate",
-    "role": "Design Lead, CoreAI"
+    "role": "Manager Content Design, Publicis Groupe",
+    "lead": false
   }
 ];
 
