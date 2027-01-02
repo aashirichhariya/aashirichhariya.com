@@ -79,15 +79,12 @@ const PlatePage: React.FC = () => {
     );
   }
 
-  /* The head carries the two facts that place the work. The rest is
-     still worth saying, but not at the top, where five definition
-     pairs and a paragraph crowd the one line that should land. */
-  const headFacts = [
+  /* The head is the headline and the standfirst. The engagement facts
+     read together underneath, in one block, before the film. Split
+     across it they stopped being a set. */
+  const facts = [
     { k: 'Client', v: plate.clientFull || plate.client },
     { k: 'Year', v: plate.year },
-  ].filter((f) => f.v);
-
-  const footFacts = [
     { k: 'Role', v: plate.role },
     { k: 'Duration', v: plate.duration },
     { k: 'Sector', v: plate.sector },
@@ -128,15 +125,6 @@ const PlatePage: React.FC = () => {
 
         <div className="case-head-right">
         <p className="case-dek">{plate.dek}</p>
-
-        <dl className="case-facts case-facts--head">
-          {headFacts.map((f) => (
-            <div className="case-fact" key={f.k}>
-              <dt>{f.k === 'Year' && <CalendarIcon />}{f.k}</dt>
-              <dd>{typeof f.v === 'string' ? <Num>{f.v}</Num> : f.v}</dd>
-            </div>
-          ))}
-        </dl>
         </div>
       </header>
 
@@ -144,32 +132,31 @@ const PlatePage: React.FC = () => {
           and larger than any still on the page. It never downloads
           until asked: twelve megabytes is not something to spend on
           a reader who may not watch it. */}
-      {plate.film && <Film film={plate.film} />}
-
-      {(footFacts.length > 0 || (plate.links && plate.links.length > 0)) && (
-        <div className="case-colophon">
-          <dl className="case-facts">
-            {footFacts.map((f) => (
-              <div className="case-fact" key={f.k}>
-                <dt>{f.k === 'Duration' && <CalendarIcon />}{f.k}</dt>
-                <dd>{typeof f.v === 'string' ? <Num>{f.v}</Num> : f.v}</dd>
-              </div>
+      {/* The engagement facts, whole, then the film. */}
+      <div className="case-colophon">
+        <dl className="case-facts">
+          {facts.map((f) => (
+            <div className="case-fact" key={f.k}>
+              <dt>{(f.k === 'Year' || f.k === 'Duration') && <CalendarIcon />}{f.k}</dt>
+              <dd>{typeof f.v === 'string' ? <Num>{f.v}</Num> : f.v}</dd>
+            </div>
+          ))}
+        </dl>
+        {plate.links && plate.links.length > 0 && (
+          <ul className="case-files">
+            {plate.links.map((l) => (
+              <li key={l.href}>
+                <a className="ink-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label} <span className="arrow">↗</span>
+                </a>
+                {l.note && <span className="case-file-note">{l.note}</span>}
+              </li>
             ))}
-          </dl>
-          {plate.links && plate.links.length > 0 && (
-            <ul className="case-files">
-              {plate.links.map((l) => (
-                <li key={l.href}>
-                  <a className="ink-link" href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label} <span className="arrow">↗</span>
-                  </a>
-                  {l.note && <span className="case-file-note">{l.note}</span>}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+          </ul>
+        )}
+      </div>
+
+      {plate.film && <Film film={plate.film} />}
 
       {/* The case study. Each movement keeps the label it had in the
           static edition — The Brief, The Work, and so on — in the rail. */}

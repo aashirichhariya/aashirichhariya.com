@@ -3092,20 +3092,21 @@ body {
    over a heading, and the outcome figure set in the display face so
    a number carries like a number.
    ============================================================ */
-.case-facts--head {
-  /* Two facts sit in a row rather than a grid of five. */
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
+/* The engagement facts and the files, together, between the
+   standfirst and the film. Split either side of the film they read
+   as two unrelated lists rather than one set of facts. */
 .case-colophon {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: var(--sp-5) var(--sp-6);
   align-items: start;
-  margin: var(--sp-6) 0 var(--sp-7);
+  margin: var(--sp-6) 0 0;
   padding-top: var(--sp-4);
   border-top: 1px solid var(--hairline);
+}
+.case-colophon .case-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .case-colophon .case-files {
   margin: 0;
