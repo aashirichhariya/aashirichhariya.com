@@ -408,6 +408,15 @@ export const plates: Plate[] = [
         ]
       },
       {
+        "label": "Challenge",
+        "heading": "Parity is the trap in the brief.",
+        "paras": [
+          "The brief was parity, and the trap in parity is that it reads as an instruction to copy. A platform's design lifted onto another platform is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
+          "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where the two pulled against each other the platform won and the reason got written down.",
+          "Deferring to Android's conventions cost something worth naming. A house vocabulary is how a design system announces itself, and giving it up makes the library less obviously lululemon's and less obviously mine. What it bought was the removal of translation between the specification and the Kotlin, on a build where the app and the library were moving at the same time. Translation is the expensive thing on a schedule like that. The vocabulary was not."
+        ]
+      },
+      {
         "label": "Goals",
         "heading": "Ship phase one. Leave a library that does not need me.",
         "paras": [
@@ -430,15 +439,6 @@ export const plates: Plate[] = [
         "paras": [
           "The app and the library moved together, with engineering compiling against components that were still being specified. Phase one released on the Google Play Store inside six months. The library made that possible rather than obstructing it, because a component carried a readiness state before it carried a final design, so a team could tell what was safe to build on without asking anyone.",
           "The system shipped with the product it serves instead of arriving after it, which is the usual and more expensive order. At handover no approval routed through me. The statuses, the changelog and the three part readiness checklist do that work, which is what lets a library outlast the engagement that produced it."
-        ]
-      },
-      {
-        "label": "The Parity Problem",
-        "heading": "Parity is the trap in the brief.",
-        "paras": [
-          "The brief was parity, and the trap in parity is that it reads as an instruction to copy. A platform's design lifted onto another platform is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
-          "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where the two pulled against each other the platform won and the reason got written down.",
-          "Deferring to Android's conventions cost something worth naming. A house vocabulary is how a design system announces itself, and giving it up makes the library less obviously lululemon's and less obviously mine. What it bought was the removal of translation between the specification and the Kotlin, on a build where the app and the library were moving at the same time. Translation is the expensive thing on a schedule like that. The vocabulary was not."
         ]
       },
       {
