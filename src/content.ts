@@ -385,8 +385,8 @@ export const plates: Plate[] = [
     "lede": "Phase one of lululemon's Android app, and the design system it is built from, released on the Google Play Store in under six months.",
     "dek": "lululemon's customers already had a mature iOS app. I led the design of the Android build and of the design system it is assembled from, and set the rule that resolved the brief: defer to Android's own conventions rather than to a house vocabulary or to the iOS names.",
     "clientFull": "Lululemon Athletica",
-    "role": "Design lead",
-    "duration": "February – August 2026",
+    "role": "Design lead, team of three",
+    "duration": "January – June 2026",
     "film": {
       "src": "/case/lululemon/shop-flow.mp4",
       "poster": "/case/lululemon/shop-poster.jpg",
@@ -400,7 +400,7 @@ export const plates: Plate[] = [
         "heading": "A mature iOS product, and an Android app at phase one.",
         "paras": [
           "lululemon's customers already had a mature iOS app. Alpine was the Android build at phase one, and Zest Global was the Android design system it would be assembled from. Neither existed in finished form when the work started, and both had to exist by the same date.",
-          "I was the design lead on both, February to August 2026. Engineering compiled against components that were still being specified, which is the constraint that shaped everything that follows."
+          "I led the design, January to June 2026, directing two senior designers. Engineering compiled against components that were still being specified, which is the constraint that shaped everything that follows."
         ],
         "figures": [
           {
@@ -433,7 +433,8 @@ export const plates: Plate[] = [
         "heading": "Design lead, on the app and the system at once.",
         "paras": [
           "I set the rule that governed the library: semantics and properties defer to Android token conventions rather than to a house vocabulary or to the iOS names, so a component is called what an engineer implementing it in Jetpack Compose would call it.",
-          "I designed across the app's shopping spine, from the shop tab through product detail and the filter sheet to the bag and post-purchase, and specified the pieces clothing needs that a general library does not have."
+          "I designed the Android experience and the system under it from the ground up, across the shopping spine from the shop tab through product detail and the filter sheet to the bag and post-purchase, and specified the pieces clothing needs that a general library does not have.",
+          "I directed two senior designers through it and partnered with product and engineering on sequencing, which on a build this compressed is most of the job."
         ]
       },
       {
@@ -575,16 +576,16 @@ export const about: AboutBlock[] = [
     "label": "",
     "heading": "I ask what holds a thing together before I ask what it looks like.",
     "paras": [
-      "That is the habit a fine arts degree leaves you with, and it turns out to be most of what design leadership is. I am a Lead Experience Designer at Publicis Sapient in Toronto and Principal Design System Lead on the Circle K engagement."
+      "A fine arts degree leaves you with that habit and it turns out to be most of what this job is. I build design systems for organisations too big for anyone to hold in their head at once."
     ]
   },
   {
     "label": "",
-    "heading": "Different rooms, same job.",
+    "heading": "Most of the work is architecture and argument.",
     "paras": [
-      "Lately the work is agentic AI platforms and the systems underneath them: the App Framework beneath Publicis Groupe's CoreAI, where fifty designers across seven product tracks build against foundations I set, and a Fortune 500 retail design system for Circle K. Before that, a fertility clinic's patient and clinician experience across four surfaces, and a restaurant operations platform shipping weekly against a live lunch rush.",
-      "The rooms keep changing. The job does not. I am most useful where the answer has to work for people I will never meet, made by teams I will not be part of.",
-      "The habit I trust most is looking before drawing. On the fertility product I sat through three months of clinic mornings before I drew a screen, because the thing that ruins a patient's day is rarely the thing that looks broken in a flow diagram. I would rather spend the first month asking questions that sound obvious."
+      "Tokens, component structure, theming, who is allowed to add what and who has to agree before they do. I spend more time getting three groups to mean the same thing by the word done than I spend drawing, and the drawing is the easy part.",
+      "The habit I trust most is looking before drawing. At a fertility clinic I sat through three months of clinic mornings before I drew a screen, because the thing that ruins a patient's day is rarely the thing that looks broken in a flow diagram. I would rather spend the first month asking questions that sound obvious.",
+      "I came up as the only designer on a small team, shipping every week against a live lunch rush, and I have not forgotten what that costs. Leading a team now mostly means making the standard clear enough that nobody has to come and ask me what it is."
     ]
   },
   {
@@ -602,7 +603,7 @@ export const about: AboutBlock[] = [
     "label": "",
     "heading": "Also true.",
     "paras": [
-      "I came to this from painting. A fine arts degree in Delhi, drawing and composition, then a post-graduate certificate in Toronto. I co-founded Artist At Work Productions, a visual arts community for fine art, theatre and photography, and I have organised and shown work at AIFACS in New Delhi. Google Cloud Certified in Generative AI.",
+      "I came to this from painting. A fine arts degree at the University of Delhi, then a post-graduate certificate in Toronto. I co-founded Artist At Work Productions, a visual arts community for fine art, theatre and photography, and I have organised and shown work at AIFACS in New Delhi. Google Cloud Certified in Generative AI.",
       "If you are building something where the foundations matter more than the surface, that is the work I want. Write to aashi.rich@gmail.com."
     ]
   }
@@ -663,34 +664,28 @@ export const roster: string[] = (() => {
    `plates`, not from anywhere new. Nothing here is invented. */
 export const roles = [
   {
-    "role": "Principal Design System Lead",
-    "org": "Circle K engagement",
-    "years": "2025 / Present",
-    "body": ""
-  },
-  {
-    "role": "Model evaluation and eval tooling",
-    "org": "Mercor · a frontier AI lab",
-    "years": "2024 / 2026",
-    "body": "Evaluating model output and designing the tooling evaluators work in. Engaged through Mercor; the lab is not named."
-  },
-  {
     "role": "Lead Experience Designer",
-    "org": "CoreAI App Framework, Publicis Sapient",
-    "years": "2023 / Present",
-    "body": "I own the App Framework beneath Publicis Groupe's CoreAI platform and I set and hold the design bar for 50+ designers across seven product tracks. I wrote the component standards, interaction guidelines and platform documentation the organisation builds against, run the weekly critique and built the release QA ritual that has cleared 98+ pre-launch issues across two platform cuts."
+    "org": "Publicis Sapient",
+    "years": "2021 / Present",
+    "body": "I lead the system work for Circle K across B2B, B2C, web, mobile and in-store, and own design direction for the App Framework beneath CoreAI, Publicis Groupe's agentic AI platform, where I set the quality bar across seven product tracks and a fifty-designer organisation. Replacing one-off agent configurations with a block architecture cut workflow build time by about 40% and now carries more than a hundred workflow templates. I also led a team of three on lululemon's Android app and its design system, and built systems for Wawa and Sunbelt Rentals."
+  },
+  {
+    "role": "AI Product Design Expert",
+    "org": "Mercor · contract",
+    "years": "2025 / Present",
+    "body": "Evaluating AI-generated product experiences against standards for interaction, hierarchy, motion and polish, and turning what separates the good ones from the rest into criteria other people can apply."
   },
   {
     "role": "Senior Experience Designer",
-    "org": "Pollin · FH Health, contract",
+    "org": "FH Health · Pollin Fertility, contract",
     "years": "2022 / 2024",
-    "body": "Lead designer across native iOS, native Android, responsive web and the clinician EMR portal. One design system, two audiences, four surfaces. I sat through three months of clinic mornings before I drew a screen."
+    "body": "One design system across patient apps, responsive web and the clinician dashboard and EMR portal. Two audiences who needed different interaction models, with shared components underneath. I sat through three months of clinic mornings before I drew a screen."
   },
   {
     "role": "Product Designer",
     "org": "hungerhub",
     "years": "2020 / 2022",
-    "body": "The restaurant partner dashboard and the Uncatering B2B experience, owned end to end on a small team, shipping weekly against a live lunch rush."
+    "body": "Sole designer across two websites, two mobile apps, the restaurant partner portal and the ordering portal. I led the rebrand and carried it through product, marketing and packaging, shipping weekly against a live lunch rush."
   }
 ];
 
