@@ -3420,3 +3420,129 @@ body {
   .letter-set { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
   .letter--lead { max-width: none; }
 }
+
+/* ============================================================
+   §65. THE CRITIQUE CARD, SET AS A PULL QUOTE
+
+   The carousel was right and I removed it, which was wrong: eight
+   quotes do not want to be a wall, and one at a time with controls
+   lets a reader choose. What was weak was the card, not the
+   mechanism. It set the quote at body size with the name and title
+   run together underneath, so the most quotable sentence on the
+   page read like a caption.
+
+   Now: the organisation as a label above, the quote as a pull quote
+   with its opening mark hanging in the margin, and the attribution
+   closing it with the name in ink and the title beside it. The
+   strongest quote is first, because a reader may only see one.
+   ============================================================ */
+.crit-org {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ochre-deep);
+  margin-bottom: var(--sp-4);
+}
+
+.crit {
+  position: relative;
+  padding-left: clamp(26px, 3vw, 48px);
+}
+.crit::before {
+  content: "\201C";
+  position: absolute;
+  left: 0;
+  top: 1.05em;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(48px, 5.4vw, 80px);
+  line-height: 1;
+  color: var(--ochre);
+}
+
+.crit .crit-hook {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.26;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  /* On the element that carries the size: ch against the blockquote
+     would resolve to its own 18px and halve the measure. */
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+.crit .crit-body {
+  margin-top: var(--sp-4);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  color: var(--umber);
+  max-width: 62ch;
+}
+
+.crit-author {
+  margin-top: var(--sp-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-3);
+}
+.crit-author .who {
+  font-family: var(--mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.crit-author .role {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
+  color: var(--umber);
+}
+
+/* A consistent height, so the controls do not jump as quotes change. */
+.crit-window { min-height: clamp(280px, 34svh, 360px); }
+
+@media (max-width: 900px) {
+  .crit-window { min-height: 0; }
+}
+
+/* ============================================================
+   §66. ONE QUOTE, ONE FACE
+
+   Three corrections to §65, all of them visible the moment it was
+   built.
+
+   The card was drawing two left-hand markers: the ochre stem it has
+   always had, and the hanging quote I added beside it. The stem goes.
+   The quote mark is the one carrying character, and a quote mark is
+   what a reader recognises from a page of print.
+
+   The quote was inheriting italic, so it ran italic where the text
+   continued roman — the same mix that was wrong in the headline and
+   is wrong here for the same reason.
+
+   And it was set at display size, which at eleven lines made the card
+   a wall. Set for reading, not for shouting: the attribution and the
+   specificity do the work, as they do on the page this is measured
+   against.
+   ============================================================ */
+.crit-stage .crit {
+  border-left: 0;
+  padding-left: clamp(26px, 3vw, 46px);
+}
+
+.crit .crit-hook {
+  font-style: normal;
+  font-size: clamp(19px, 1.85vw, 25px);
+  line-height: 1.42;
+  letter-spacing: -0.004em;
+  max-width: 44ch;
+  color: var(--ink);
+}
+
+.crit::before { top: 0.5em; }
+
+.crit-author { justify-content: flex-start; }
