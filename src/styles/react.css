@@ -3264,3 +3264,68 @@ body {
 @media (max-width: 900px) {
   .case-section { padding-block: 40px 0; }
 }
+
+/* ============================================================
+   §63. THE ABOUT PAGE OPENS WITH A CLAIM
+
+   It opened with a title and a paragraph of what I am called. A
+   reader already knows they are on an about page. What they do not
+   know is how the person thinks, so the claim goes first and the
+   job title follows it as a fact rather than as the headline.
+
+   Under it, four figures. Not a CV length: the size of the room.
+   ============================================================ */
+.about-claim {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  max-width: 22ch;
+  margin: 0 0 var(--sp-5);
+  text-wrap: balance;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-6);
+  margin: var(--sp-7) 0 var(--sp-8);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--hairline);
+}
+.about-stat dt {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(24px, 2.8vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--petrol);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.about-stat dd {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--t-meta);
+  line-height: 1.4;
+  color: var(--umber);
+  max-width: 24ch;
+}
+
+@media (max-width: 900px) {
+  .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .about-stats { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+}
+
+/* The lede used to be one large statement in a narrow column. With a
+   claim above it, that paragraph is supporting text and should be
+   sized and measured as such: a reading width, not a display one. */
+.about-lede { max-width: none; }
+.about-lede p {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  max-width: 58ch;
+  color: var(--umber);
+}

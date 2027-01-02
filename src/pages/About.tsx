@@ -1,7 +1,7 @@
 import React from 'react';
 import { Num, SectionTitle } from '../components/Type';
 import { CalendarIcon } from '../components/Icons';
-import { about, roles, extras, profile } from '../content';
+import { about, aboutStats, roles, extras, profile } from '../content';
 
 /* The static edition carried About as four prose blocks. Two problems:
    each block's heading was rendered into a <dt> with an empty <dd>
@@ -24,11 +24,22 @@ const About: React.FC = () => {
 
       {lede && (
         <div className="about-lede">
+          <h2 className="about-claim">{lede.heading}</h2>
           {lede.paras.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
       )}
+
+      {/* The size of the room, in four figures. */}
+      <dl className="about-stats">
+        {aboutStats.map((s) => (
+          <div className="about-stat" key={s.stat}>
+            <dt>{s.stat}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
 
       {narrative && (
         <section className="about-movement">

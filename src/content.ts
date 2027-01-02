@@ -561,20 +561,30 @@ export const crits: Crit[] = [
 ];
 
 export type AboutBlock = { label: string; heading: string; paras: string[] };
+/* Four figures that say the size of the room rather than the length
+   of the CV. Set as a strip under the opening line. */
+export const aboutStats: { stat: string; label: string }[] = [
+  { stat: "7+", label: "Years designing" },
+  { stat: "50+", label: "Designers building against foundations I set" },
+  { stat: "7", label: "Product tracks on one framework" },
+  { stat: "Delhi, Toronto", label: "Two cities, one habit of looking" },
+];
+
 export const about: AboutBlock[] = [
   {
     "label": "",
-    "heading": "Aashi Richhariya.",
+    "heading": "I ask what holds a thing together before I ask what it looks like.",
     "paras": [
-      "I design the foundations other people build on: agentic AI platforms, design systems and the standards a large design organisation builds against. I am a Lead Experience Designer at Publicis Sapient in Toronto and Principal Design System Lead on the Circle K engagement."
+      "That is the habit a fine arts degree leaves you with, and it turns out to be most of what design leadership is. I am a Lead Experience Designer at Publicis Sapient in Toronto and Principal Design System Lead on the Circle K engagement."
     ]
   },
   {
     "label": "",
-    "heading": "Trained as a fine artist. I work at the system level.",
+    "heading": "Different rooms, same job.",
     "paras": [
-      "I came to design from painting, by way of a fine arts degree in Delhi and a post-graduate certificate in Toronto. What carried over was composition: the habit of asking what holds a thing together before asking what it looks like. That is most of what I do now, at a larger scale and with more people in the room.",
-      "I have spent the last five years at Publicis Sapient, latterly owning the App Framework beneath CoreAI, Publicis Groupe's agentic AI platform. Seven product tracks and more than fifty designers build against that foundation. Before that I led a fertility clinic's patient and clinician experience end to end and before that I owned the surface of a restaurant operations platform through its busiest hours. The through-line is the same: I am most useful where the answer has to work for people I will never meet, made by teams I will not be part of."
+      "Lately the work is agentic AI platforms and the systems underneath them: the App Framework beneath Publicis Groupe's CoreAI, where fifty designers across seven product tracks build against foundations I set, and a Fortune 500 retail design system for Circle K. Before that, a fertility clinic's patient and clinician experience across four surfaces, and a restaurant operations platform shipping weekly against a live lunch rush.",
+      "The rooms keep changing. The job does not. I am most useful where the answer has to work for people I will never meet, made by teams I will not be part of.",
+      "The habit I trust most is looking before drawing. On the fertility product I sat through three months of clinic mornings before I drew a screen, because the thing that ruins a patient's day is rarely the thing that looks broken in a flow diagram. I would rather spend the first month asking questions that sound obvious."
     ]
   },
   {
@@ -590,10 +600,10 @@ export const about: AboutBlock[] = [
   },
   {
     "label": "",
-    "heading": "Open to leadership conversations.",
+    "heading": "Also true.",
     "paras": [
-      "I am interested in roles where the design problem is a foundation rather than a feature: platform, systems and the organisations that build on them. Work from the CoreAI programme was presented to clients at Cannes Lions 2024.",
-      "Write to aashi.rich@gmail.com or find me on LinkedIn ↗."
+      "I came to this from painting. A fine arts degree in Delhi, drawing and composition, then a post-graduate certificate in Toronto. I co-founded Artist At Work Productions, a visual arts community for fine art, theatre and photography, and I have organised and shown work at AIFACS in New Delhi. Google Cloud Certified in Generative AI.",
+      "If you are building something where the foundations matter more than the surface, that is the work I want. Write to aashi.rich@gmail.com."
     ]
   }
 ];
