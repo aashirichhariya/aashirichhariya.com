@@ -399,8 +399,8 @@ export const plates: Plate[] = [
         "label": "Overview",
         "heading": "A mature iOS product, and an Android app at phase one.",
         "paras": [
-          "lululemon is a global athletic apparel company whose customers had a mature iOS app and an Android app at phase one. Alpine was that Android build. Zest Global was the Android design system it would be assembled from. Neither existed in finished form when the work started, and both had to exist by the same date.",
-          "I was the design lead on both, from February to August 2026. The app and the library were built at the same time, with engineering compiling against components that were still being specified, and that constraint shaped everything that follows."
+          "lululemon's customers already had a mature iOS app. Alpine was the Android build at phase one, and Zest Global was the Android design system it would be assembled from. Neither existed in finished form when the work started, and both had to exist by the same date.",
+          "I was the design lead on both, February to August 2026. Engineering compiled against components that were still being specified, which is the constraint that shaped everything that follows."
         ],
         "figures": [
           {
@@ -417,42 +417,39 @@ export const plates: Plate[] = [
         "heading": "Parity is the trap in the brief.",
         "paras": [
           "The brief was parity, and the trap in parity is that it reads as an instruction to copy. A platform's design lifted onto another platform is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
-          "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture and the way a control answers a thumb. Where the two pulled against each other the platform won and the reason got written down.",
-          "Deferring to Android's conventions cost something worth naming. A house vocabulary is how a design system announces itself, and giving it up makes the library less obviously lululemon's and less obviously mine. What it bought was the removal of translation between the specification and the Kotlin, on a build where the app and the library were moving at the same time. Translation is the expensive thing on a schedule like that. The vocabulary was not."
+          "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture and the way a control answers a thumb."
         ]
       },
       {
         "label": "Goals",
-        "heading": "Ship phase one. Leave a library that does not need me.",
+        "heading": "A library that is safe to build against before it is finished.",
         "paras": [
-          "The immediate challenge was delivery. Engineering needed components they could build against before the library was finished, against a date that did not move. That rules out the comfortable sequence where the system is completed and the product is then assembled from it, and it makes the real requirement a library that is safe to build against while incomplete.",
-          "The larger goal was a system people could work inside rather than one they had to ask me about. That meant governance more than drawing: a status on every component that more than one party had to agree to, a changelog and a readiness checklist on every page, and naming that matched the code closely enough that the specification and the implementation could not quietly drift apart."
+          "The immediate problem was delivery against a date that did not move. The larger one was a system people could work inside rather than one they had to ask me about.",
+          "Both pointed at the same answer. If a component carries a readiness state before it carries a final design, a team can tell what is safe to build on without asking anyone, and the library stops being a bottleneck while it is still incomplete."
         ]
       },
       {
         "label": "Role",
-        "heading": "Design lead, on the app and the system at the same time.",
+        "heading": "Design lead, on the app and the system at once.",
         "paras": [
-          "I was the design lead on Alpine and on the Zest Global Android Design System. I set the rule that governed the library: semantics and properties defer to Android token conventions rather than to a house vocabulary or to the iOS names, so that a component is called what an engineer implementing it in Jetpack Compose would call it.",
-          "I designed across the app's shopping spine: the shop tab, the category pages, product detail, shop the look, the filter and sort sheet and the tiles that carry a product through the bag and out into post-purchase. I specified the components that clothing needs and a general library does not have, and the commerce pieces grouped by where they fall in the funnel.",
-          "I ran the approval model rather than sitting above it. A component counts as approved when accessibility, design systems and Alpine leadership have all signed it, which meant most of the lead work here was getting three groups with different definitions of done to agree on the same page, then making the state of that agreement legible to a designer who was not in the room for it."
+          "I set the rule that governed the library: semantics and properties defer to Android token conventions rather than to a house vocabulary or to the iOS names, so a component is called what an engineer implementing it in Jetpack Compose would call it.",
+          "I designed across the app's shopping spine, from the shop tab through product detail and the filter sheet to the bag and post-purchase, and specified the pieces clothing needs that a general library does not have."
         ]
       },
       {
         "label": "Impact",
         "heading": "Phase one shipped ahead of schedule.",
         "paras": [
-          "The app and the library moved together, with engineering compiling against components that were still being specified. Phase one released on the Google Play Store ahead of its date, inside six months. The library made that possible rather than obstructing it, because a component carried a readiness state before it carried a final design, so a team could tell what was safe to build on without asking anyone.",
-          "The system shipped with the product it serves instead of arriving after it, which is the usual and more expensive order. At handover no approval routed through me. The statuses, the changelog and the three part readiness checklist do that work, which is what lets a library outlast the engagement that produced it."
+          "Phase one released on the Google Play Store ahead of its date, with the design system delivered alongside the product rather than after it. The library made that possible rather than obstructing it.",
+          "At handover no approval routed through me. The statuses, the changelogs and the readiness checklists do that work, which is what lets a library outlast the engagement that produced it."
         ]
       },
       {
         "label": "Design System",
-        "heading": "Six foundations, twenty-three components, three signatures.",
+        "heading": "Approved means three people, and none of them is me.",
         "paras": [
-          "The Zest Global Android Design System is the library the app is built from: six foundations, twenty-three components and a set of commerce pieces grouped by where they fall in the funnel. The foundations are the unglamorous half and they come first, because a component argued about before its spacing and corner radius are settled is an argument with no end: accessibility, corner radius, elevation, icons, image aspect ratios, spacing.",
-          "Every page carries its status in its name, and the statuses are the governance. Approved means approved by three parties: accessibility, design systems and Alpine leadership. Approved conditionally means the Android lead has signed it and someone else has not yet. Then ready for review, then not started. I could not approve a component by drawing it well, which was the point of building it that way. Most of the lead work on this engagement was not design work. It was getting three groups with different definitions of done to sign the same page, and then making the state of that signature legible to a designer who was not in the room for it.",
-          "Underneath each page sits a changelog and a three part readiness checklist: the component, its usage guidelines, its spacing and anatomy. A component is not done until all three are. That is what lets a library be safe to build against while it is still incomplete, which was the constraint from day one and the reason phase one made its date. Nobody has to ask me what is ready, and after August nobody could."
+          "Every page in the library carries its status in its name, and the statuses are the governance. Approved means approved by three parties: accessibility, design systems and Alpine leadership. Approved conditionally means the Android lead has signed it and someone else has not yet.",
+          "Most of the lead work here was not drawing. It was getting three groups with different definitions of done to agree on the same page, then making the state of that agreement legible to a designer who was not in the room for it."
         ],
         "figures": [
           {
@@ -467,9 +464,8 @@ export const plates: Plate[] = [
         "label": "Product Design",
         "heading": "The filter sheet is where a system is proved or embarrassed.",
         "paras": [
-          "Alpine is the Android app. The work ran across its shopping spine: the shop tab where editorial and catalogue share one surface, the category pages, product detail, shop the look, the filter and sort sheet and the tiles that carry a product through the bag and out into post-purchase.",
-          "The filter sheet is where a design system is proved or embarrassed, which is why it is the screen I would show first. Removable chips for what is already applied. A switch for same-day pickup, bound to a chosen store. Accordions for sort and collection and activity and size and colour and inseam. Radio buttons where one answer is allowed and checkboxes where several are. Dividers holding them apart. Six components at once, from six different pages of the library, and the sheet is only right if all six are. Nothing in a component library is tested by the component page. It is tested by the screen that uses six of them at the same time.",
-          "Clothing also asks for components a general library does not have, and these are the ones that had to be designed rather than inherited. A size grid that shows a size as sold out without hiding it, because hiding it makes a customer think they looked in the wrong place. A length selector. Colour swatches that name the colour rather than only showing it. Fulfillment tiles that distinguish what is in the store you picked from what is two hours away. Material has no opinion about any of this."
+          "Chips for what is already applied. A switch for same-day pickup, bound to a chosen store. Accordions for sort and collection and activity and size and colour and inseam. Radio buttons where one answer is allowed and checkboxes where several are. Six components at once, from six different pages of the library, and the sheet is only right if all six are.",
+          "Clothing also asks for pieces a general library does not have. A size grid that shows a size as sold out without hiding it, because hiding it makes a customer think they looked in the wrong place. Colour swatches that name the colour rather than only showing it. Fulfillment tiles that separate what is in the store you picked from what is two hours away."
         ],
         "film": {
           "src": "/case/lululemon/tour-flow.mp4",
@@ -478,6 +474,14 @@ export const plates: Plate[] = [
           "length": "2 min",
           "ratio": "1920 / 1080"
         }
+      },
+      {
+        "label": "Takeaway",
+        "heading": "Parity is a question about authority, not about pixels.",
+        "paras": [
+          "A brief that says match the other platform is really asking who decides, and the answer has to be settled once rather than screen by screen. Defer to the platform and you give up a house vocabulary; you get back the thing that actually costs money on a deadline, which is translation between what the spec says and what the engineer types.",
+          "The same holds wherever a system has to ship at the same time as the product it serves. Decide what the system defers to, put the readiness where a team can see it, and the library stops being the thing everyone waits for."
+        ]
       }
     ],
     "outcomes": [
@@ -487,15 +491,11 @@ export const plates: Plate[] = [
       },
       {
         "stat": "< 6 months",
-        "label": "Start to release, with the library built alongside the product rather than ahead of it."
+        "label": "Start to release, with the design system built alongside the product rather than ahead of it."
       },
       {
-        "stat": "23",
-        "label": "Components on six foundations, handed over with their documentation and changelogs."
-      },
-      {
-        "stat": "3",
-        "label": "Sign-offs on every component: accessibility, design systems, Alpine leadership. None of them mine."
+        "stat": "0",
+        "label": "Approvals that route through me. The library signs its own components off."
       }
     ],
     "links": [
