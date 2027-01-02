@@ -79,9 +79,15 @@ const PlatePage: React.FC = () => {
     );
   }
 
-  const facts = [
+  /* The head carries the two facts that place the work. The rest is
+     still worth saying, but not at the top, where five definition
+     pairs and a paragraph crowd the one line that should land. */
+  const headFacts = [
     { k: 'Client', v: plate.clientFull || plate.client },
     { k: 'Year', v: plate.year },
+  ].filter((f) => f.v);
+
+  const footFacts = [
     { k: 'Role', v: plate.role },
     { k: 'Duration', v: plate.duration },
     { k: 'Sector', v: plate.sector },
@@ -123,34 +129,14 @@ const PlatePage: React.FC = () => {
         <div className="case-head-right">
         <p className="case-dek">{plate.dek}</p>
 
-        <dl className="case-facts">
-          {facts.map((f) => (
+        <dl className="case-facts case-facts--head">
+          {headFacts.map((f) => (
             <div className="case-fact" key={f.k}>
-              <dt>{(f.k === 'Year' || f.k === 'Duration') && <CalendarIcon />}{f.k}</dt>
+              <dt>{f.k === 'Year' && <CalendarIcon />}{f.k}</dt>
               <dd>{typeof f.v === 'string' ? <Num>{f.v}</Num> : f.v}</dd>
             </div>
           ))}
         </dl>
-
-        {/* The files the work actually lives in. Only the cases that
-            have something to point at carry this. */}
-        {plate.links && plate.links.length > 0 && (
-          <ul className="case-files">
-            {plate.links.map((l) => (
-              <li key={l.href}>
-                <a
-                  className="ink-link"
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {l.label} <span className="arrow">↗</span>
-                </a>
-                {l.note && <span className="case-file-note">{l.note}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
         </div>
       </header>
 
@@ -160,16 +146,46 @@ const PlatePage: React.FC = () => {
           a reader who may not watch it. */}
       {plate.film && <Film film={plate.film} />}
 
+      {(footFacts.length > 0 || (plate.links && plate.links.length > 0)) && (
+        <div className="case-colophon">
+          <dl className="case-facts">
+            {footFacts.map((f) => (
+              <div className="case-fact" key={f.k}>
+                <dt>{f.k === 'Duration' && <CalendarIcon />}{f.k}</dt>
+                <dd>{typeof f.v === 'string' ? <Num>{f.v}</Num> : f.v}</dd>
+              </div>
+            ))}
+          </dl>
+          {plate.links && plate.links.length > 0 && (
+            <ul className="case-files">
+              {plate.links.map((l) => (
+                <li key={l.href}>
+                  <a className="ink-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} <span className="arrow">↗</span>
+                  </a>
+                  {l.note && <span className="case-file-note">{l.note}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       {/* The case study. Each movement keeps the label it had in the
           static edition — The Brief, The Work, and so on — in the rail. */}
       {plate.sections.map((sec, i) => (
         <section className="case-section" key={sec.label || i}>
           <div className="case-section-label">{sec.label}</div>
           <div className="case-section-body">
-            {sec.heading && <h2 className="case-section-heading">{sec.heading}</h2>}
+            {sec.heading && (
+              <h2 className="case-section-heading">
+                {sec.kicker && <span className="case-kicker">{sec.kicker}</span>}
+                {sec.heading}
+              </h2>
+            )}
             <div className="wall-text">
               {sec.paras.map((para, n) => (
-                <p key={n}>
+                <p key={n} className={sec.lead && n === 0 ? 'case-lead' : undefined}>
                   {i === 0 && n === 0 ? (
                     <>
                       <span className="drop">{para.charAt(0)}</span>

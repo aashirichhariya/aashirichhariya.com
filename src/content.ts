@@ -60,6 +60,10 @@ export type Plate = {
     paras: string[];
     bullets?: string[];
     film?: Film;
+    /* A strap over the heading, set as apparatus. */
+    kicker?: string;
+    /* Opens the section a size up. */
+    lead?: boolean;
     /* A figure is a still unless it carries `video`, in which case
        `src` is its poster and the clip loops silently in its place. */
     figures?: { src: string; alt: string; caption: string; video?: string; ratio?: string }[];
@@ -370,8 +374,8 @@ export const plates: Plate[] = [
   },
   {
     "id": "lululemon",
-    "titleTop": "An Android app in six months,",
-    "titleItalic": "and the system under it.",
+    "titleTop": "Phase one,",
+    "titleItalic": "on the Play Store.",
     "year": "2026",
     "meta": [],
     "body": [],
@@ -379,7 +383,7 @@ export const plates: Plate[] = [
     "logo": "/logos/lululemon.png",
     "sector": "Apparel · Android · Design systems",
     "lede": "Phase one of lululemon's Android app, and the design system it is built from, released on the Google Play Store in under six months.",
-    "dek": "Phase one of lululemon's Android app, and the design system it is built from, released on the Google Play Store in under six months. I was the design lead on both. The brief was parity with a mature iOS product, and the rule I set to resolve it governed everything after: the system defers to Android's own conventions rather than to a house vocabulary or to the iOS names.",
+    "dek": "Phase one of lululemon's Android app, and the design system it is built from, released on the Google Play Store in under six months.",
     "clientFull": "Lululemon Athletica",
     "role": "Design lead",
     "duration": "February – August 2026",
@@ -396,7 +400,7 @@ export const plates: Plate[] = [
         "heading": "A mature iOS product, and an Android app at phase one.",
         "paras": [
           "lululemon is a global athletic apparel company whose customers had a mature iOS app and an Android app at phase one. Alpine was that Android build. Zest Global was the Android design system it would be assembled from. Neither existed in finished form when the work started, and both had to exist by the same date.",
-          "The programme ran from February to August 2026. Phase one released on the Google Play Store inside six months of the start, with the design system delivered alongside the product rather than ahead of it."
+          "I was the design lead on both. The programme ran from February to August 2026, and phase one released on the Google Play Store inside six months of the start, with the design system delivered alongside the product rather than ahead of it."
         ],
         "figures": [
           {
@@ -405,7 +409,8 @@ export const plates: Plate[] = [
             "caption": "The app as it stands. Browse, category and the look you can buy in one tap.",
             "ratio": "1474 / 1004"
           }
-        ]
+        ],
+        "lead": true
       },
       {
         "label": "Challenge",
@@ -414,7 +419,8 @@ export const plates: Plate[] = [
           "The brief was parity, and the trap in parity is that it reads as an instruction to copy. A platform's design lifted onto another platform is correct in every screenshot and wrong in the hand. Android users do not experience the absence of an iOS convention as a gap. They experience the presence of one as a mistake.",
           "So the question underneath every screen was the same. Is this the same as iOS because it should be, or because nobody asked? Parity in the shape of the flow, in the names, in what the product promises. Native in the state, the gesture, the focus ring, the ripple. Where the two pulled against each other the platform won and the reason got written down.",
           "Deferring to Android's conventions cost something worth naming. A house vocabulary is how a design system announces itself, and giving it up makes the library less obviously lululemon's and less obviously mine. What it bought was the removal of translation between the specification and the Kotlin, on a build where the app and the library were moving at the same time. Translation is the expensive thing on a schedule like that. The vocabulary was not."
-        ]
+        ],
+        "kicker": "The brief"
       },
       {
         "label": "Goals",
@@ -422,7 +428,8 @@ export const plates: Plate[] = [
         "paras": [
           "The immediate challenge was delivery. Engineering needed components they could build against before the library was finished, against a date that did not move. That rules out the comfortable sequence where the system is completed and the product is then assembled from it, and it makes the real requirement a library that is safe to build against while incomplete.",
           "The larger goal was a system people could work inside rather than one they had to ask me about. That meant governance more than drawing: a status on every component that more than one party had to agree to, a changelog and a readiness checklist on every page, and naming that matched the code closely enough that the specification and the implementation could not quietly drift apart."
-        ]
+        ],
+        "kicker": "What we were aiming at"
       },
       {
         "label": "Role",
@@ -431,7 +438,8 @@ export const plates: Plate[] = [
           "I was the design lead on Alpine and on the Zest Global Android Design System. I set the rule that governed the library: semantics and properties defer to Android token conventions rather than to a house vocabulary or to the iOS names, so that a component is called what an engineer implementing it in Jetpack Compose would call it.",
           "I designed across the app's shopping spine: the shop tab, the category pages, product detail, shop the look, the filter and sort sheet and the tiles that carry a product through the bag and out into post-purchase. I specified the components that clothing needs and a general library does not have, and the commerce pieces grouped by where they fall in the funnel.",
           "I ran the approval model rather than sitting above it. A component counts as approved when accessibility, design systems and Alpine leadership have all signed it, which meant most of the lead work here was getting three groups with different definitions of done to agree on the same page, then making the state of that agreement legible to a designer who was not in the room for it."
-        ]
+        ],
+        "kicker": "What I owned"
       },
       {
         "label": "Impact",
@@ -439,7 +447,8 @@ export const plates: Plate[] = [
         "paras": [
           "The app and the library moved together, with engineering compiling against components that were still being specified. Phase one released on the Google Play Store inside six months. The library made that possible rather than obstructing it, because a component carried a readiness state before it carried a final design, so a team could tell what was safe to build on without asking anyone.",
           "The system shipped with the product it serves instead of arriving after it, which is the usual and more expensive order. At handover no approval routed through me. The statuses, the changelog and the three part readiness checklist do that work, which is what lets a library outlast the engagement that produced it."
-        ]
+        ],
+        "kicker": "Accelerated time to market"
       },
       {
         "label": "Design System",
@@ -456,7 +465,8 @@ export const plates: Plate[] = [
             "caption": "The button matrix. Nine variants by three states, including the cells that record there is no variant for that state.",
             "ratio": "1759 / 466"
           }
-        ]
+        ],
+        "kicker": "Deliverable"
       },
       {
         "label": "Product Design",
@@ -473,32 +483,7 @@ export const plates: Plate[] = [
           "length": "2 min",
           "ratio": "1920 / 1080"
         },
-        "figures": [
-          {
-            "src": "/case/lululemon/shop.jpg",
-            "alt": "The lululemon Android shop tab: search, category tabs and an editorial block.",
-            "caption": "The Shop tab. Editorial and catalogue on one surface.",
-            "ratio": "824 / 1784"
-          },
-          {
-            "src": "/case/lululemon/cdp.jpg",
-            "alt": "A category display page showing forty-five new arrivals as product tiles.",
-            "caption": "A category page. Tiles that carry colour count, price and a badge without crowding.",
-            "ratio": "786 / 1784"
-          },
-          {
-            "src": "/case/lululemon/sheet.jpg",
-            "alt": "The filter sheet: chips, a pickup switch, sort radio buttons and collection checkboxes.",
-            "caption": "The filter sheet. Six components doing their jobs at once.",
-            "ratio": "824 / 1784"
-          },
-          {
-            "src": "/case/lululemon/stl.jpg",
-            "alt": "The shop-the-look sheet with a size grid, one size struck through as unavailable.",
-            "caption": "Shop the look. The size grid has to say sold out without hiding the size.",
-            "ratio": "824 / 1584"
-          }
-        ]
+        "kicker": "Deliverable"
       },
       {
         "label": "Accessibility",
@@ -508,32 +493,25 @@ export const plates: Plate[] = [
           "Parity said to take the pressed and focused states from the global iOS design system rather than invent them twice. Mostly that was right. In one place it was not: iOS draws its focus ring at one point, Material asks for three and one point is not enough to see on an Android device. The system takes two. That is the whole tension of the brief in a single value, and it is the kind of decision that is invisible unless you write down why you made it, which is why the file does.",
           "The page also records what is not settled, which is the part most system documentation leaves out and the part I would defend hardest. The ripple customisations are recommendations until engineering has scoped them and the accessibility team has reviewed them. Pressed and focused states are not defined for every component, so a first build will fall back to what Jetpack Compose gives natively. Writing that down costs a little credibility on the day and saves an engineer a week. A system that only documents its finished edges is not being confident. It is making its gaps the next person's problem."
         ],
-        "figures": [
-          {
-            "src": "/case/lululemon/ds-a11y.jpg",
-            "alt": "The accessibility overview page and the page on customising focused and pressed states.",
-            "caption": "The accessibility page. What the platform gives you and what you still owe a user.",
-            "ratio": "763 / 755"
-          }
-        ]
+        "kicker": "Deliverable"
       }
     ],
     "outcomes": [
       {
-        "stat": "Live",
-        "label": "Phase one of the Android app released on the Google Play Store."
+        "stat": "Play Store",
+        "label": "Phase one released. The app shipped, on the date it was given."
       },
       {
-        "stat": "< 6 mo",
-        "label": "Start to Play Store release, with the design system built alongside the app rather than ahead of it."
+        "stat": "< 6 months",
+        "label": "Start to release, with the library built alongside the product rather than ahead of it."
       },
       {
-        "stat": "1",
-        "label": "Android design system delivered with the product it serves, not after it."
+        "stat": "23",
+        "label": "Components on six foundations, handed over with their documentation and changelogs."
       },
       {
-        "stat": "0",
-        "label": "Approvals routed through me at handover. The library signs its own components off."
+        "stat": "3",
+        "label": "Sign-offs on every component: accessibility, design systems, Alpine leadership. None of them mine."
       }
     ],
     "links": [
